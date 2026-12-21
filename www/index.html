@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สมุดสลิป</title>
+<meta name="claude:search" content="แอปบันทึกรายรับรายจ่ายภาษาไทย ธีมพาสเทลน่ารักมีมาสคอตใบเสร็จ แนบรูปสลิปโอนเงินแล้ว AI อ่านยอด วันที่ และหมวดหมู่ให้ พร้อมสรุปยอดรายเดือน แก้ไขหรือเพิ่มรายการเองได้">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff0f5;--card:#fff;--ink:#4a2c45;--mute:#80607a;--line:#f3c6da;--pri:#b83280;--in:#13795b;--out:#c03055;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#241a2b;--card:#33263d;--ink:#ffeaf4;--mute:#c9abc4;--line:#5d4369;--pri:#ff9fd0;--in:#6ee0b5;--out:#ff8faa}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#241a2b;--card:#33263d;--ink:#ffeaf4;--mute:#c9abc4;--line:#5d4369;--pri:#ff9fd0;--in:#6ee0b5;--out:#ff8faa}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Mali',system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font-size:1.4rem;margin:.3rem 0 1rem}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;min-width:0}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri)}
+.drop{display:block;border:2px dashed var(--pri);border-radius:14px;padding:1.4rem;text-align:center;cursor:pointer;background:var(--card);font-weight:700;color:var(--pri)}
+.drop small{display:block;font-weight:400;color:var(--mute)}
+.drop:focus-within{outline:3px solid var(--pri)}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}
+.row>input{flex:1}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:12px;padding:.8rem;text-align:center;font-size:.85rem}
+.sum b{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.in{color:var(--in)}.out{color:var(--out)}
+ul{list-style:none;padding:0;margin:0;background:var(--card);border-radius:12px}
+li{display:flex;gap:.6rem;padding:.7rem .8rem;border-bottom:2px dashed var(--line)}
+li:last-child{border:0}
+li>span{font-size:1.5rem}
+li>span+div{flex:1;min-width:0;overflow-wrap:anywhere}
+li small{display:block;color:var(--mute)}
+li .amt{text-align:right;font-weight:700}
+li button{border:0;padding:0 .3rem;font-size:.85rem;color:var(--mute);font-weight:400}
+form{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;background:var(--card);padding:.8rem;border-radius:12px;margin:.7rem 0;border:2px solid var(--pri)}
+form[hidden]{display:none}
+#msg{white-space:pre-line;color:var(--mute);margin:.5rem 0}
+input,select,button{border-width:2px;border-radius:99px;padding-inline:.9rem}
+button[type=submit]{background:var(--pri);border-color:var(--pri);color:var(--card);font-weight:700}
+header{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+header h1{margin:0;color:var(--pri)}
+header p{margin:0;color:var(--mute)}
+.pet{width:88px;flex:none;cursor:pointer;animation:float 1.8s ease-in-out infinite alternate}
+.pet g:nth-of-type(-n+2){transform-origin:50px 43px;animation:blink 3.5s infinite}
+.pet:active{animation:wiggle .3s linear infinite}
+@keyframes float{from{transform:translateY(2px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+body:has(#file:disabled) .pet{animation:hop .6s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-8px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.pet,.pet *{animation:none!important}}
+.drop{border-width:3px;border-radius:28px}
+.sum,ul,form{border-radius:24px}
+.sum{border:2px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<header><svg class="pet" viewBox="0 0 100 100" role="img" aria-label="น้องสลิปปี้"><path d="M18 30Q18 8 50 8T82 30V90L71 83 61 90 50 83 39 90 29 83 18 90Z" fill="#fffdf7" stroke="#4a2c45" stroke-width="3" stroke-linejoin="round"/><g fill="#4a2c45"><circle cx="37" cy="43" r="5"/><circle cx="63" cy="43" r="5"/></g><g fill="#fff"><circle cx="39" cy="41" r="1.8"/><circle cx="65" cy="41" r="1.8"/></g><g fill="#ff9dbd"><ellipse cx="29" cy="54" rx="7" ry="4"/><ellipse cx="71" cy="54" rx="7" ry="4"/></g><path d="M43 52q7 9 14 0" fill="none" stroke="#4a2c45" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="70" r="10" fill="#ffd45c" stroke="#4a2c45" stroke-width="3"/><text x="50" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#4a2c45">฿</text></svg><div><h1>สมุดสลิป</h1><p>ส่งสลิปมาเลย น้องสลิปปี้จดให้เอง</p></div></header>
+<label class="drop">แนบสลิป<small>เลือกได้หลายรูป ระบบจะอ่านและบันทึกให้</small><input class="sr" id="file" type="file" accept="image/*" multiple></label>
+<div class="row"><input id="me" placeholder="ชื่อในบัญชีของคุณ (ช่วยแยกรับ/จ่าย)" aria-label="ชื่อในบัญชีของคุณ"><button id="add">เพิ่มเอง</button></div>
+<details><summary>ตั้งค่า AI อ่านสลิป</summary><div class="row"><input id="key" type="password" placeholder="Anthropic API key ของคุณ" aria-label="Anthropic API key"></div><small>เก็บไว้ในเครื่องนี้ รูปสลิปจะถูกส่งให้ Anthropic อ่าน และมีค่าใช้จ่ายตามการใช้งาน</small></details>
+<div id="msg" role="status"></div>
+<form id="f" hidden>
+<select name="type" aria-label="ประเภท"><option value="out">รายจ่าย</option><option value="in">รายรับ</option></select>
+<input name="amount" type="number" step="0.01" min="0.01" required placeholder="จำนวนเงิน" aria-label="จำนวนเงิน">
+<input name="date" type="date" required aria-label="วันที่">
+<select name="cat" aria-label="หมวดหมู่"></select>
+<input name="party" placeholder="ร้าน / ผู้รับ / ผู้โอน" aria-label="ร้าน ผู้รับ หรือผู้โอน" style="grid-column:1/-1">
+<button type="submit">บันทึก</button><button type="button" id="cancel">ยกเลิก</button>
+</form>
+<div class="row"><label for="month">เดือน</label><input id="month" type="month"></div>
+<div class="sum"><div>รายรับ<b class="in" id="sIn"></b></div><div>รายจ่าย<b class="out" id="sOut"></b></div><div>คงเหลือ<b id="sNet"></b></div></div>
+<p id="cats" style="color:var(--mute);font-size:.9rem"></p>
+<ul id="list"></ul>
+</main>
+<script>
+const $=id=>document.getElementById(id),f=$('f');
+const CATS=['อาหาร','เดินทาง','ช้อปปิ้ง','บิลและค่าบ้าน','สุขภาพ','บันเทิง','โอนเงิน','เงินเดือน','รายได้อื่น','อื่นๆ'];
+CATS.forEach(c=>f.cat.add(new Option(c)));
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const baht=n=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+let items=[],col=null,sample=null,editing=null;
+$('month').value=today().slice(0,7);
+try{$('me').value=localStorage.getItem('me')||''}catch(e){}
+$('me').onchange=()=>{try{localStorage.setItem('me',$('me').value)}catch(e){}};
+const say=t=>$('msg').textContent=t;
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+ const m=$('month').value,rows=items.filter(i=>!m||i.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));
+ let inn=0,out=0;const by={};
+ rows.forEach(i=>{if(i.type==='in')inn+=i.amount;else{out+=i.amount;by[i.cat]=(by[i.cat]||0)+i.amount}});
+ $('sIn').textContent=baht(inn);$('sOut').textContent=baht(out);$('sNet').textContent=baht(inn-out);
+ $('cats').textContent=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>c+' '+baht(v)).join(', ');
+ $('list').replaceChildren(...rows.map(i=>{
+  const li=el('li'),icon=el('span',['🍜','🚌','🛍️','🏠','💊','🎮','💸','💼','🪙','📦'][CATS.indexOf(i.cat)]||'📦'),a=el('div',i.party||i.cat),b=el('div',(i.type==='in'?'+':'−')+baht(i.amount),'amt '+i.type);
+  a.append(el('small',i.date+' '+i.cat));
+  const ed=el('button','แก้ไข'),del=el('button','ลบ');
+  ed.onclick=()=>openForm(i);
+  del.onclick=async()=>{if(del.textContent==='ลบ'){del.textContent='ยืนยันลบ';return}
+   try{if(col)await col.doc(i.id).delete();items=items.filter(x=>x.id!==i.id);store();render()}catch(e){say('ลบไม่สำเร็จ ลองอีกครั้ง')}};
+  const bar=el('div');bar.append(ed,del);b.append(bar);li.append(icon,a,b);return li}));
+ if(!rows.length)$('list').append(el('li','ยังไม่มีรายการในเดือนนี้ แนบสลิปหรือกด “เพิ่มเอง”'));
+}
+async function save(i){
+ if(col){const{id,...d}=i;await col.doc(id).set(d)}
+ items=items.filter(x=>x.id!==i.id).concat(i);store();render();
+}
+function openForm(i){
+ editing=i;f.hidden=false;
+ for(const k of['type','amount','date','cat','party'])f[k].value=i?i[k]:{type:'out',date:today(),cat:'อื่นๆ'}[k]||'';
+ f.scrollIntoView({block:'nearest'});
+}
+$('add').onclick=()=>openForm(null);
+$('cancel').onclick=()=>f.hidden=true;
+$('month').onchange=render;
+f.onsubmit=async e=>{e.preventDefault();
+ try{await save({id:editing?editing.id:newId(),ref:editing?.ref||'',type:f.type.value,amount:+f.amount.value,date:f.date.value,cat:f.cat.value,party:f.party.value});f.hidden=true;say('บันทึกแล้ว')}
+ catch(err){say('บันทึกไม่สำเร็จ ลองอีกครั้ง')}};
+
+async function shrink(file){
+ const img=await createImageBitmap(file),s=Math.min(1,1600/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+}
+$('file').onchange=async e=>{
+ const files=[...e.target.files];e.target.value='';
+ if(!$('key').value.trim()){say('ใส่ API key ในช่อง “ตั้งค่า AI อ่านสลิป” ก่อน หรือกด “เพิ่มเอง”');return}
+ $('file').disabled=true;const log=[];
+ for(const[n,file]of files.entries()){
+  say(log.concat('กำลังอ่านสลิป '+(n+1)+'/'+files.length+'…').join('\n'));
+  try{
+   const r=await sample.json(`อ่านรูปสลิปหรือใบเสร็จนี้ ตอบเป็น JSON อย่างเดียว:
+{"isSlip":boolean,"type":"in"|"out","amount":number,"date":"YYYY-MM-DD","party":string,"cat":string,"ref":string}
+- amount คือยอดเงินหลัก ไม่ใช่ค่าธรรมเนียม
+- date เป็น ค.ศ. (ปี พ.ศ. ให้ลบ 543 เช่น "69" บนสลิปไทยคือ 2026) วันนี้คือ ${today()}
+- ชื่อเจ้าของบัญชี: ${JSON.stringify($('me').value)} ถ้าเจ้าของเป็นผู้รับให้ type="in" ถ้าเป็นผู้โอนหรือไม่ทราบให้ "out"
+- party คืออีกฝ่าย (ร้านหรือบุคคล)
+- cat เลือกจาก: ${CATS.join(', ')}
+- ref คือเลขที่รายการ ถ้าไม่มีให้เป็น ""
+- ถ้าไม่ใช่สลิปหรือใบเสร็จ หรืออ่านยอดไม่ได้ ให้ isSlip=false`,{images:[await shrink(file)]});
+   const amount=Number(r.amount);
+   if(!r.isSlip||!(amount>0)){log.push(file.name+': ไม่พบยอดเงินในรูปนี้');continue}
+   const ref=String(r.ref||'');
+   if(ref&&items.some(x=>x.ref===ref)){log.push(file.name+': สลิปนี้บันทึกไว้แล้ว');continue}
+   const i={id:newId(),ref,amount,type:r.type==='in'?'in':'out',date:/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:today(),party:String(r.party||''),cat:CATS.includes(r.cat)?r.cat:'อื่นๆ'};
+   await save(i);$('month').value=i.date.slice(0,7);render();
+   log.push('บันทึกแล้ว: '+(i.type==='in'?'รับ ':'จ่าย ')+baht(amount)+' บาท วันที่ '+i.date);
+  }catch(err){
+   log.push(file.name+': อ่านหรือบันทึกไม่สำเร็จ'+(err?.code===401?' (API key ไม่ถูกต้อง)':err?.code==='rate_limited'?' (ใช้งานถี่เกินไป รอสักครู่)':err?.code==='not_granted'?' (ยังไม่ได้อนุญาตให้ใช้ AI)':''));
+  }
+ }
+ say(log.join('\n'));$('file').disabled=false;
+};
+
+function store(){localStorage.setItem('items',JSON.stringify(items))}
+try{items=JSON.parse(localStorage.getItem('items'))||[];$('key').value=localStorage.getItem('key')||''}catch(e){say('โหลดข้อมูลเดิมไม่สำเร็จ')}
+$('key').onchange=()=>localStorage.setItem('key',$('key').value.trim());
+sample={json:async(prompt,{images})=>{
+ const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(images[0])});
+ const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':$('key').value.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+  body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:4000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data}},{type:'text',text:prompt}]}]})});
+ if(!res.ok)throw{code:res.status===429?'rate_limited':res.status};
+ const out=(await res.json()).content.filter(c=>c.type==='text').map(c=>c.text).join('');
+ return JSON.parse(out.slice(out.indexOf('{'),out.lastIndexOf('}')+1));
+}};
+render();
+</script>
+</body>
+</html>
